@@ -481,6 +481,86 @@ a {
   padding: 26px 24px 28px;
 }
 
+.home-anchor {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-anchor h2 {
+  margin-bottom: 0.3em;
+}
+
+.home-anchor p:not(.eyebrow) {
+  max-width: 42rem;
+  font-size: 0.94rem;
+}
+
+.winery-lock {
+  border-color: color-mix(in srgb, var(--sky) 55%, var(--paper));
+  box-shadow: inset 6px 0 0 var(--sky);
+}
+
+.winery-lock h2 {
+  margin-bottom: 0;
+  color: var(--olive-deep);
+}
+
+.winery-lock > p {
+  max-width: 48rem;
+}
+
+.winery-lock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 20px;
+}
+
+.winery-lock-grid > div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.lock-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.winery-lock-grid strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.winery-lock-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.winery-lock-actions .btn {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.option-link {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
 .panel > p,
 .get-there p,
 .recs p,
@@ -1422,8 +1502,30 @@ legend,
   .place-grid {
     grid-template-columns: 1fr;
   }
+  .home-anchor,
+  .winery-lock-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-anchor {
+    align-items: start;
+    flex-direction: column;
+  }
   .girl-orbit {
-    --orbit-r: clamp(156px, 42vw, 220px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    justify-items: center;
+    align-items: start;
+    gap: 24px 8px;
+    aspect-ratio: auto;
+  }
+  .girl-orbit .girl-card {
+    position: static;
+    transform: none;
+  }
+  .girl-orbit .girl-card.bride {
+    grid-column: 1 / -1;
+    transform: none;
+    margin-bottom: 10px;
   }
   .gate-vignette,
   .hero-vignette {

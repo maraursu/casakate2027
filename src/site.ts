@@ -17,6 +17,7 @@ export const event = {
 export type Venue = {
   listed: boolean;
   nearby?: boolean;
+  link?: string;
   name: string;
   where: string;
   fee: string;
@@ -147,11 +148,12 @@ export const wineryOptions: Venue[] = [
     listed: true,
     nearby: false,
     name: "Martha Stoumen",
-    where: "325 Center St, Healdsburg",
-    fee: "Six-wine flight ~$40. Also by-the-glass.",
+    link: "https://www.marthastoumen.com/pages/visit-us",
+    where: "325 Center St, downtown Healdsburg",
+    fee: "Flight and by-the-glass options — confirm current pricing when booking.",
     group:
-      "Walk-ins for small groups. Full group: email / (707) 473-8266.",
-    extra: "Natural wine. Open later Fri/Sat.",
+      "Reservations are available and the tasting room can host events. For our full group, email michael@marthastoumen.com.",
+    extra: "Walk-ins welcome. Open until 9 pm Friday and Saturday.",
   },
   {
     listed: true,
@@ -253,6 +255,8 @@ export const wineryOptions: Venue[] = [
     extra: "Art gallery, bocce. Easy for a large group.",
   },
 ];
+
+export const selectedWinery = wineryOptions.find((spot) => spot.name === "Martha Stoumen")!;
 
 function named(list: Venue[], names: string[]) {
   return names
@@ -374,11 +378,23 @@ export const days: {
           "Put any preferences for food / coffee in the survey!!",
       },
       {
-        time: "Day · pick 2–3",
-        title: "Winery options",
+        time: "Late morning",
+        title: "Pool, get ready, and leave for Healdsburg",
         detail:
-          "Listed wineries plus nearby spots with strong Google reviews. Large groups usually need email. Preston standard tasting max 6. Easiest large-party options near the Airbnb: Matanzas Creek, Imagery, Kunde, Balletto.",
-        venues: wineryOptions,
+          "A slow house morning, then carpool north. Suggested: leave around 12:45 for a 1:30-ish tasting reservation.",
+      },
+      {
+        time: "Afternoon",
+        title: "Martha Stoumen",
+        detail:
+          "Our Saturday winery anchor at 325 Center Street. After the tasting, stay downtown for a snack, a wander, and dinner — no second winery required.",
+        venues: [selectedWinery],
+      },
+      {
+        time: "Late afternoon",
+        title: "Healdsburg plaza reset",
+        detail:
+          "Walk, shop, grab a bite, or have a non-wine beverage before dinner. Keep this intentionally unscheduled.",
       },
       {
         time: "Night",
@@ -492,7 +508,7 @@ export const rooms = [
   {
     name: "Bedroom 5 · Downstairs queen",
     sleeps: "Queen · 2",
-    who: "Chan and Molly G.",
+    who: "Chan and Molly Fleet",
     notes: "Ground floor of the main house, wood wall.",
     photo: "/rooms/bedroom-5-downstairs-queen.jpeg",
   },
@@ -614,10 +630,10 @@ export const girls: {
   { name: "Jess", photo: "/girls/jess.jpg", crop: "50% 42%" },
   { name: "Claire", photo: "/girls/claire.jpg", crop: "52% 62%", zoom: 1.55 },
   { name: "Gen", photo: "/girls/gen.jpg", crop: "40% 30%", zoom: 1.55 },
-  { name: "Shelbi" },
-  { name: "Chan" },
-  { name: "Molly G." },
-  { name: "Anne" },
+  { name: "Shelbi", photo: "/girls/shelbi.png", crop: "45% 65%", zoom: 1.8 },
+  { name: "Chan", photo: "/girls/chan.jpg" },
+  { name: "Molly Fleet", photo: "/girls/molly-fleet.png" },
+  { name: "Anne", photo: "/girls/anne.png" },
 ];
 
 export const costs = {

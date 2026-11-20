@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open the Local URL (usually http://127.0.0.1:5173). Password for the site: `farmtotable`. Planning tab: `olivebranch`.
+Open the Local URL (usually http://127.0.0.1:5173). Password for the site: `farmtotable`. Planning tab: `sammywaves`.
 
 ## Guest survey
 

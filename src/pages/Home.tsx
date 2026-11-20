@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { RsvpForm } from "../components/RsvpForm";
-import { event } from "../site";
+import { event, selectedWinery } from "../site";
 
 export function Home() {
   return (
@@ -18,6 +18,20 @@ export function Home() {
           <Link to="/costs">costs</Link> ·{" "}
           <Link to="/girls">the girlsssss</Link>.
         </p>
+      </section>
+
+      <section className="panel home-anchor">
+        <div>
+          <p className="eyebrow">Saturday is taking shape</p>
+          <h2>Wine country, one good stop</h2>
+          <p>
+            We’re anchoring the day at <strong>{selectedWinery.name}</strong> in
+            downtown Healdsburg, then leaving room for snacks, wandering, and dinner.
+          </p>
+        </div>
+        <Link className="btn" to="/agenda">
+          See the working plan
+        </Link>
       </section>
 
       <RsvpForm />
