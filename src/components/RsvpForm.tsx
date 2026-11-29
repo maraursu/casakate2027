@@ -57,6 +57,7 @@ export function RsvpForm() {
         body: JSON.stringify({
           _subject: `casa kate survey — ${form.name.trim() || "anonymous reply"}`,
           _captcha: "false",
+          _webhook: "https://script.google.com/macros/s/AKfycbyZq5TYcB6We21v7aMY8T0aA-TtRqaJ9YNoYiS1msQoaH_zsQHmoahjIgt6byeP5CVg/exec",
           ...Object.fromEntries(Object.entries(form).map(([key, value]) => [key, Array.isArray(value) ? value.join(", ") : value])),
         }),
       });
