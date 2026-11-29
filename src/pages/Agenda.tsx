@@ -10,7 +10,7 @@ function VenueCards({ venues }: { venues: Venue[] }) {
           <div className="option-tags">
             {spot.priority ? <span className="tag priority">priority!!</span> : null}
             {spot.listed ? (
-              <span className="tag butter">Brandon&apos;s picks</span>
+              <span className="tag butter">Brandon&apos;s rec</span>
             ) : null}
             {spot.nearby ? <span className="tag sky">Near the house</span> : null}
           </div>
