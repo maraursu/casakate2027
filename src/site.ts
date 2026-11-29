@@ -301,7 +301,7 @@ export const days: {
       {
         time: "Afternoon / evening",
         title: "Arrive at the Airbnb",
-        detail: "Bennett Valley, Santa Rosa. We have the Airbnb after 4pm Thursday; checkout is 11am Sunday.",
+        detail: "Bennett Valley, Santa Rosa. We have the Airbnb after 4pm Thursday; checkout is 10am Sunday.",
       },
       {
         time: "Night",
@@ -629,7 +629,7 @@ export const costs = {
     {
       item: "Flights",
       estimate: "TBD",
-      note: "We have the Airbnb after 4pm Thursday, and checkout is at 11am Sunday. Fly in whenever makes sense for your schedule!",
+      note: "We have the Airbnb after 4pm Thursday, and checkout is at 10am Sunday. Fly in whenever makes sense for your schedule!",
     },
     {
       item: "House",
