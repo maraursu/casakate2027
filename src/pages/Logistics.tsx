@@ -72,11 +72,6 @@ export function Logistics() {
         <p className="house-address">{stay.address}</p>
         <p>{stay.vibe}</p>
         <p>{stay.area}</p>
-        <p className="fine">
-          <a href={stay.airbnb} target="_blank" rel="noreferrer">
-            Open the Airbnb listing
-          </a>
-        </p>
         <h3 className="subhead">Rooms</h3>
         <ul className="room-grid">
           {rooms.map((room) => (

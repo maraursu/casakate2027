@@ -464,12 +464,10 @@ export const airports = [
 
 export const stay = {
   status: "Booked",
-  name: "Seventies Club Med Style Retreat",
-  address: "[HOUSE ADDRESS]",
+  name: "Our weekend home",
+  address: "We’ll send the address in the chat!",
   vibe: "Bennett Valley, Santa Rosa. 6 bedrooms, grotto pool, sunken living room.",
   area: "~15 min to Whole Foods and Santa Rosa.",
-  airbnb:
-    "https://www.airbnb.com/rooms/853725256010982545?check_in=2027-03-25&check_out=2027-03-28&guests=15&adults=16",
 };
 
 export const rooms = [
