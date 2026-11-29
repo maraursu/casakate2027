@@ -80,7 +80,6 @@ export function Logistics() {
               <div className="room-copy">
                 <h3>{room.name}</h3>
                 <p className="room-sleeps">{room.sleeps}</p>
-                <p className="room-who">{room.who.trim() ? room.who : "Who: —"}</p>
                 <p>{room.notes}</p>
               </div>
             </li>
