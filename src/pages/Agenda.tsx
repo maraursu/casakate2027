@@ -1,14 +1,16 @@
 import type { Venue } from "../site";
-import { days, selectedWinery } from "../site";
+import { days } from "../site";
+import { asset } from "../asset";
 
 function VenueCards({ venues }: { venues: Venue[] }) {
   return (
     <ul className="option-grid">
-      {venues.map((spot) => (
+      {[...venues].sort((a, b) => Number(!!b.priority) - Number(!!a.priority)).map((spot) => (
         <li key={spot.name} className="option-card">
           <div className="option-tags">
+            {spot.priority ? <span className="tag priority">priority!!</span> : null}
             {spot.listed ? (
-              <span className="tag butter">On our list</span>
+              <span className="tag butter">Brandon&apos;s picks</span>
             ) : null}
             {spot.nearby ? <span className="tag sky">Near the house</span> : null}
           </div>
@@ -46,44 +48,8 @@ export function Agenda() {
     <article className="stack tight">
       <header className="page-head">
         <h1>Weekend agenda</h1>
+        <p className="lede">Have food or travel preferences? <a href={asset("/#rsvp")}>Fill out the survey</a>.</p>
       </header>
-
-      <section className="panel winery-lock">
-        <div className="panel-head">
-          <div>
-            <p className="eyebrow">Saturday anchor</p>
-            <h2>{selectedWinery.name}</h2>
-          </div>
-          <span className="status">Shortlist locked</span>
-        </div>
-        <p>
-          We’re building Saturday around one great tasting room, then keeping the rest
-          of the day walkable and loose in Healdsburg.
-        </p>
-        <div className="winery-lock-grid">
-          <div>
-            <span className="lock-label">Where</span>
-            <strong>{selectedWinery.where}</strong>
-          </div>
-          <div>
-            <span className="lock-label">Booking move</span>
-            <strong>Email the group before the weekend fills up.</strong>
-          </div>
-          <div>
-            <span className="lock-label">Current hours</span>
-            <strong>Friday + Saturday, noon–9 pm</strong>
-          </div>
-        </div>
-        <div className="winery-lock-actions">
-          <a className="btn" href={selectedWinery.link} target="_blank" rel="noreferrer">
-            Open Martha Stoumen
-          </a>
-          <p className="fine">
-            Walk-ins are welcome, but a reservation is the safer move for our full group.
-            Reconfirm the flight and minimum spend when we book.
-          </p>
-        </div>
-      </section>
 
       <ol className="days">
         {days.map((day) => (

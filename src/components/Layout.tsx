@@ -3,12 +3,12 @@ import { NavLink } from "react-router-dom";
 import { event } from "../site";
 
 const links = [
-  { to: "/", label: "Welcome", end: true },
-  { to: "/agenda", label: "Weekend agenda" },
-  { to: "/travel", label: "Travel & stay" },
-  { to: "/costs", label: "Cost breakdown" },
+  { to: "/", label: "welcome", end: true },
+  { to: "/agenda", label: "weekend agenda" },
+  { to: "/travel", label: "travel & stay" },
+  { to: "/costs", label: "cost breakdown" },
   { to: "/girls", label: "the girlsssss" },
-  { to: "/planning", label: "Planning", lock: true },
+  { to: "/planning", label: "planning", lock: true },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {

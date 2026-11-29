@@ -8,6 +8,7 @@ export function Costs() {
       </header>
 
       <section className="panel">
+        <p className="fine">{costs.how}</p>
         <div className="table-wrap">
           <table>
             <thead>
@@ -29,9 +30,8 @@ export function Costs() {
             </tbody>
           </table>
         </div>
-        <p className="fine">
-          pls pls plssss text mara if you have questions or concerns!!!!
-        </p>
+        <p><strong>Estimated total: about $490–$750 per person.</strong></p>
+        <p className="fine">Includes the house, groceries, and 1–3 tastings. Dinners, travel, transportation, bottles, and alcohol are extra.</p>
       </section>
     </article>
   );

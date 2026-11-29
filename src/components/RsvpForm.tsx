@@ -8,7 +8,6 @@ import {
   dietOptions,
   emptyRsvp,
 } from "../rsvp";
-import { apiUrl } from "../asset";
 import { readStore, writeStore } from "../storage";
 
 const MINE_KEY = "kate-bach-my-rsvp";
@@ -52,27 +51,24 @@ export function RsvpForm() {
     setStatus("saving");
     setMessage("");
     try {
-      const res = await fetch(apiUrl("/api/rsvp"), {
+      const res = await fetch("https://formsubmit.co/ajax/maraeursu@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `casa kate survey — ${form.name.trim() || "anonymous reply"}`,
+          _captcha: "false",
+          ...Object.fromEntries(Object.entries(form).map(([key, value]) => [key, Array.isArray(value) ? value.join(", ") : value])),
+        }),
       });
+      if (!res.ok) throw new Error("Survey could not be sent");
+      const result = await res.json();
+      if (result.success !== true && result.success !== "true") throw new Error("Survey could not be sent");
       writeStore(MINE_KEY, JSON.stringify(form));
-      if (res.ok) {
-        setStatus("saved");
-        setMessage("Got it — thank you. Come back and change this anytime.");
-        return;
-      }
       setStatus("saved");
-      setMessage(
-        "Saved on this device. Text Mara so it hits the shared list — the live site doesn't keep a server.",
-      );
+      setMessage("Thanks! Your reply has been submitted. You can send an update anytime.");
     } catch {
-      writeStore(MINE_KEY, JSON.stringify(form));
-      setStatus("saved");
-      setMessage(
-        "Saved on this device. Text Mara so it hits the shared list — the live site doesn't keep a server.",
-      );
+      setStatus("error");
+      setMessage("Your reply didn't send. Please try again or contact Mara.");
     }
   }
 
@@ -90,7 +86,6 @@ export function RsvpForm() {
           <label className="field">
             <span>Your name</span>
             <input
-              required
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
               placeholder="First and last"
@@ -99,7 +94,6 @@ export function RsvpForm() {
           <label className="field">
             <span>Email</span>
             <input
-              required
               type="email"
               value={form.email}
               onChange={(e) => set("email", e.target.value)}

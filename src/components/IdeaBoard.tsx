@@ -8,7 +8,6 @@ import {
   deletePost,
   editComment,
   editPost,
-  ideaKinds,
   loadBoard,
   reactionOptions,
   readProfile,
@@ -16,7 +15,6 @@ import {
   toggleReaction,
   type Board,
   type Idea,
-  type IdeaKind,
   type Profile,
   type ReactionKey,
 } from "../board";
@@ -44,10 +42,9 @@ export function IdeaBoard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [kind, setKind] = useState<IdeaKind>("game");
-  const [filter, setFilter] = useState<IdeaKind | "all">("all");
   const [draft, setDraft] = useState("");
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const [openThreads, setOpenThreads] = useState<Record<string, boolean>>({});
   const [editing, setEditing] = useState<{ id: string; body: string } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const revision = useRef(0);
@@ -114,16 +111,15 @@ export function IdeaBoard() {
     event.preventDefault();
     if (!profile || !draft.trim()) return;
     const body = draft;
-    const postKind = kind;
+    const postKind = "weekend";
     setDraft("");
     void commit((current) => addPost(current, profile, postKind, body));
   }
 
-  const visibleKinds = ideaKinds.filter((item) => filter === "all" || item.key === filter);
 
   return (
     <section className="panel idea-board">
-      <h2>Ideas</h2>
+      <h2>Planning threads</h2>
       <ol className="idea-steps">
         <li>Add your name, so we know who said it.</li>
         <li>Add a game, a weekend idea, or a question for Sam.</li>
@@ -183,18 +179,6 @@ export function IdeaBoard() {
 
       {profile ? (
         <form className="idea-compose" onSubmit={onPost}>
-          <div className="pills" role="group" aria-label="What kind of idea">
-            {ideaKinds.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={kind === item.key ? "pill on" : "pill"}
-                onClick={() => setKind(item.key)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
           <textarea
             className="idea-input"
             rows={3}
@@ -204,46 +188,26 @@ export function IdeaBoard() {
             maxLength={500}
           />
           <button type="submit" className="btn" disabled={busy || !draft.trim()}>
-            Add it
+            Post idea
           </button>
         </form>
       ) : null}
-
-      <div className="pills idea-filters" role="group" aria-label="Filter ideas">
-        <button
-          type="button"
-          className={filter === "all" ? "pill on" : "pill"}
-          onClick={() => setFilter("all")}
-        >
-          All
-        </button>
-        {ideaKinds.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            className={filter === item.key ? "pill on" : "pill"}
-            onClick={() => setFilter(item.key)}
-          >
-            {item.filter}
-          </button>
-        ))}
-      </div>
 
       {error ? <p className="err">{error}</p> : null}
       {loading ? <p className="fine">Loading ideas…</p> : null}
 
       {!loading
-        ? visibleKinds.map((item) => {
-            const posts = newestFirst(board.posts.filter((post) => post.kind === item.key));
+        ? [1].map((item) => {
+            const posts = newestFirst(board.posts);
             return (
-              <div key={item.key} className="idea-group">
-                <h3>{item.heading}</h3>
-                {item.note ? <p className="idea-note">{item.note}</p> : null}
-                {posts.length === 0 && !item.note ? <p className="fine">Nothing here yet.</p> : null}
+              <div key={item} className="idea-group">
+                <h3>All ideas</h3>
+                {posts.length === 0 ? <p className="fine">Nothing here yet.</p> : null}
                 <ul className="idea-list">
                   {posts.map((post) => (
                     <li key={post.id}>
                       <article className="idea">
+                        <p className="thread-category">posted by {post.authorName} · {when(post.createdAt)}</p>
                         {editing?.id === post.id ? (
                           <form
                             className="idea-edit"
@@ -277,11 +241,10 @@ export function IdeaBoard() {
                           <>
                             <p className="idea-body">{post.body}</p>
                             <p className="muted idea-meta">
-                              {post.authorName} · {when(post.createdAt)}
                               {post.updatedAt !== post.createdAt
                                 ? post.editedByName && post.editedById !== post.authorId
-                                  ? ` · edited by ${post.editedByName}`
-                                  : " · edited"
+                                  ? `edited by ${post.editedByName}`
+                                  : "edited"
                                 : ""}
                             </p>
                             {profile ? (
@@ -355,8 +318,17 @@ export function IdeaBoard() {
                               </button>
                             );
                           })}
+                          <button
+                            type="button"
+                            className="thread-toggle"
+                            aria-expanded={!!openThreads[post.id]}
+                            onClick={() => setOpenThreads((current) => ({ ...current, [post.id]: !current[post.id] }))}
+                          >
+                            💬 {post.comments.length} {post.comments.length === 1 ? "comment" : "comments"}
+                          </button>
                         </div>
 
+                        {openThreads[post.id] ? <div className="thread-discussion">
                         {post.comments.length ? (
                           <ul className="idea-comments">
                             {post.comments.map((comment) => (
@@ -483,6 +455,7 @@ export function IdeaBoard() {
                             </button>
                           </form>
                         ) : null}
+                        </div> : null}
                       </article>
                     </li>
                   ))}

@@ -16,6 +16,7 @@ export const event = {
 
 export type Venue = {
   listed: boolean;
+  priority?: boolean;
   nearby?: boolean;
   link?: string;
   name: string;
@@ -148,6 +149,7 @@ export const wineryOptions: Venue[] = [
     listed: true,
     nearby: false,
     name: "Martha Stoumen",
+    priority: true,
     link: "https://www.marthastoumen.com/pages/visit-us",
     where: "325 Center St, downtown Healdsburg",
     fee: "Flight and by-the-glass options — confirm current pricing when booking.",
@@ -256,8 +258,6 @@ export const wineryOptions: Venue[] = [
   },
 ];
 
-export const selectedWinery = wineryOptions.find((spot) => spot.name === "Martha Stoumen")!;
-
 function named(list: Venue[], names: string[]) {
   return names
     .map((name) => list.find((item) => item.name === name))
@@ -301,7 +301,7 @@ export const days: {
       {
         time: "Afternoon / evening",
         title: "Arrive at the Airbnb",
-        detail: "Bennett Valley, Santa Rosa. Check in around Xpm.",
+        detail: "Bennett Valley, Santa Rosa. We have the Airbnb after 4pm Thursday; checkout is 11am Sunday.",
       },
       {
         time: "Night",
@@ -314,7 +314,7 @@ export const days: {
     key: "fri",
     name: "Friday",
     date: "March 26",
-    label: "hike and pool day",
+    label: "hike, pool, and dinner out",
     color: "butter",
     beats: [
       {
@@ -336,26 +336,24 @@ export const days: {
       },
       {
         time: "Night",
-        title: "Dinner options",
+        title: "Dinner out · ideas",
         detail:
-          "Email for the group. Confirm fees when booking. Maybe also a private chef at the house.",
-        venues: [
-          {
-            listed: false,
-            name: "Private chef at the house",
-            where: "Airbnb",
-            fee: "TBD — we split.",
-            group: "Whole group. No restaurant cap.",
-            extra: "Maybe. Not booked.",
-          },
-          ...named(dinnerOptions, [
-            "Lo + Behold",
-            "Lagniappe",
-            "Little Saint",
-            "The Madrona",
-            "The Matheson",
-          ]),
-        ],
+          "Maybe dinner out with the group. Email about availability and confirm fees before booking.",
+        venues: named(dinnerOptions, [
+          "Lo + Behold",
+          "Lagniappe",
+          "Little Saint",
+          "The Madrona",
+          "The Matheson",
+          "Diavola",
+          "Catelli's",
+        ]),
+      },
+      {
+        time: "After dinner",
+        title: "Dive bar options",
+        detail: "Optional, if we're up for going out after dinner.",
+        venues: named(barOptions, ["John & Zeke's", "Gun Club"]),
       },
       {
         time: "After dinner",
@@ -368,7 +366,7 @@ export const days: {
     key: "sat",
     name: "Saturday",
     date: "March 27",
-    label: "winery and out on the town",
+    label: "winery and dinner in",
     color: "sky",
     beats: [
       {
@@ -379,43 +377,36 @@ export const days: {
       },
       {
         time: "Late morning",
-        title: "Pool, get ready, and leave for Healdsburg",
+        title: "Pool and get ready",
         detail:
-          "A slow house morning, then carpool north. Suggested: leave around 12:45 for a 1:30-ish tasting reservation.",
+          "A slow house morning before heading out for the day.",
       },
       {
         time: "Afternoon",
-        title: "Martha Stoumen",
+        title: "Winery options",
         detail:
-          "Our Saturday winery anchor at 325 Center Street. After the tasting, stay downtown for a snack, a wander, and dinner — no second winery required.",
-        venues: [selectedWinery],
+          "A few ideas for the day. Check group availability and reservations before choosing.",
+        venues: wineryOptions,
       },
       {
         time: "Late afternoon",
-        title: "Healdsburg plaza reset",
+        title: "Free time",
         detail:
-          "Walk, shop, grab a bite, or have a non-wine beverage before dinner. Keep this intentionally unscheduled.",
+          "Walk, shop, or grab a bite before dinner. Keep this intentionally unscheduled.",
       },
       {
         time: "Night",
-        title: "Dinner options",
+        title: "Dinner at the house · idea",
         detail:
-          "Easier to eat in town after tastings. Geyserville only if already north.",
-        venues: named(dinnerOptions, [
-          "The Madrona",
-          "The Matheson",
-          "Little Saint",
-          "Lo + Behold",
-          "Lagniappe",
-          "Diavola",
-          "Catelli's",
-        ]),
-      },
-      {
-        time: "After dinner",
-        title: "Dive bar options",
-        detail: "If we're already out.",
-        venues: named(barOptions, ["John & Zeke's", "Gun Club"]),
+          "Maybe head back to the Airbnb for dinner together after the winery. We could cook, order in, or look into a private chef.",
+        venues: [{
+          listed: false,
+          name: "Private chef at the house",
+          where: "Airbnb",
+          fee: "TBD — we split.",
+          group: "Whole group. No restaurant cap.",
+          extra: "An idea, not booked.",
+        }],
       },
       {
         time: "Later",
@@ -431,6 +422,11 @@ export const days: {
     label: "chill and leave",
     color: "cream",
     beats: [
+      {
+        time: "Morning",
+        title: "Breakfast at the Airbnb",
+        detail: "Reminisce on an epic weekend <3",
+      },
       {
         time: "Morning",
         title: "Leave",
@@ -637,28 +633,35 @@ export const girls: {
 ];
 
 export const costs = {
-  how: "$200 house share if you're flying in, $300 if you live in California. Groceries and dinners extra. Venmo deposit, then true-up after.",
+  how: "Draft estimate based on 15 people sharing the house cost. Amounts may change as plans are confirmed.",
   lines: [
     {
-      item: "House — out of town",
-      estimate: "$200",
-      note: "If you're flying in from another state!!! tysm for coming <3 ;)",
+      item: "Flights",
+      estimate: "TBD",
+      note: "We have the Airbnb after 4pm Thursday, and checkout is at 11am Sunday. Fly in whenever makes sense for your schedule!",
     },
     {
-      item: "House — California",
-      estimate: "$300",
+      item: "House",
+      estimate: "About $365 / person",
+      note: "Approximate share; final amount will be confirmed later.",
     },
     {
-      item: "House groceries and ordering in",
-      estimate: "$20–30 / person",
+      item: "House groceries",
+      estimate: "$60–85 / person",
+      note: "Planning estimate for breakfasts, snacks, coffee, nonalcoholic drinks, and basics for 16 people. Excludes dinners, takeout, and alcohol; adjust for the menu and actual headcount.",
     },
     {
-      item: "Saturday tastings",
-      estimate: "$40–80 / person",
+      item: "1–3 winery tastings <3",
+      estimate: "$65–300 / person",
+      note: "About $65–100 per tasting, including a cushion for possible group charges or gratuity. Confirm the 16-person rate, taxes, and service before booking; bottles and transportation are extra.",
     },
     {
-      item: "Saturday dinner",
-      estimate: "$75–120 / person",
+      item: "Friday dinner out",
+      estimate: "TBD",
+    },
+    {
+      item: "Saturday dinner at the house",
+      estimate: "TBD",
     },
   ],
 };

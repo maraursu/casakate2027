@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { IdeaBoard } from "../components/IdeaBoard";
-import { RsvpResults } from "../components/RsvpResults";
 import { PLANNING_PASSWORD, PLANNING_UNLOCK_KEY } from "../site";
 import { readStore, writeStore } from "../storage";
 
@@ -27,9 +26,8 @@ export function Planning() {
     return (
       <article className="stack">
         <form className="invite inner-invite" onSubmit={onSubmit}>
-          <p className="eyebrow">Kate keep out....</p>
           <h1>Planning HQ</h1>
-          <p className="lede">for the girls only</p>
+          <p className="lede">for the girls only · no kate allowed</p>
           <label className="field">
             <span>Planning password</span>
             <input
@@ -54,14 +52,12 @@ export function Planning() {
   return (
     <article className="stack">
       <header className="page-head">
-        <p className="eyebrow">Kate keep out....</p>
         <h1>Planning HQ</h1>
-        <p className="lede">for the girls only</p>
+        <p className="lede">for the girls only · no kate allowed</p>
       </header>
 
       <IdeaBoard />
 
-      <RsvpResults />
     </article>
   );
 }
