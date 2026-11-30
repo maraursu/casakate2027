@@ -54,15 +54,6 @@ export const dinnerOptions: Venue[] = [
   },
   {
     listed: true,
-    name: "The Madrona",
-    where: "Healdsburg · ~30 min",
-    fee: "Sit-down, special-occasion. Confirm the menu when we book — not a tasting fee.",
-    group:
-      "OpenTable lists up to 20. No private dining room. Call if we want a parlor / big table. Hotel events can go way bigger.",
-    extra: "Brunch, lunch, or Saturday dinner.",
-  },
-  {
-    listed: true,
     name: "The Matheson",
     where: "Healdsburg plaza",
     fee: "Dinner à la carte or tasting — confirm. Private rooms have their own menus.",
@@ -343,7 +334,6 @@ export const days: {
           "Lo + Behold",
           "Lagniappe",
           "Little Saint",
-          "The Madrona",
           "The Matheson",
           "Diavola",
           "Catelli's",
@@ -437,7 +427,6 @@ export const days: {
           "Quail & Condor",
           "Hazel Hill",
           "Little Saint",
-          "The Madrona",
         ]),
       },
     ],
@@ -559,7 +548,6 @@ export const places = {
       items: [
         { name: "Lo + Behold", where: "Healdsburg · ~30 min", note: "Lunch or dinner. Friday energy." },
         { name: "Lagniappe", where: "Healdsburg · ~30 min", note: "French-ish farmhouse. Friday backup." },
-        { name: "The Madrona", where: "Healdsburg · ~30 min", note: "Brunch, lunch, or a nicer Saturday." },
         { name: "The Matheson", where: "Healdsburg plaza", note: "Saturday dinner, plaza-adjacent." },
         { name: "Little Saint", where: "Healdsburg", note: "Vegan. Brunch or Saturday dinner." },
         { name: "Hazel Hill", where: "Montage Healdsburg", note: "Brunch / lunch if people go north Sunday." },
